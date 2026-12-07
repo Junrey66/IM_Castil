@@ -1,0 +1,15 @@
+<?php include("../views/res/header.php");
+require_once "../db/dbconnect.php";
+
+$post_text = htmlspecialchars($_POST['post_area']);
+$aid = $_SESSION['aid'];
+
+
+$sql = "INSERT INTO post VALUES(0, '$aid', '$post_text', NOW(), NOW());";
+        
+   $con->query($sql);
+   
+   $con->close();
+  
+header("location:../profile.php");
+?>
